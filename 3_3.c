@@ -15,12 +15,13 @@ double getDouble(const char *string);
  */
 double Y(const double x);
 /**
- * @brief вычисляет значение функции по заданной формуле
- * @param x - значение x
- * @param n - колличество слагаемых
+ * @brief Вычисляет значение слагаемого суммы
+ * @param x - введённое число
+ * @param pref - введённое число
+ * @param k - введённое число
  * @return Считанное значение
  */
-double summ(const double x, const int n);
+double summa(const double x, const double pref, const int k);
 /**
  * @brief точка входа в программу
  * @return 0, если программа выполнена корректно, иначе не 0
@@ -30,15 +31,18 @@ int main() {
     double xkon = getDouble("Enter final x:");
     double h = getDouble("Enter step:");
     double e = getDouble("Enter accuracy:");
-    double summa = 0.0;
-    int n=0;
-    for (xnach;xnach<= xkon+DBL_EPSILON&&fabs(Y(xnach)-summ(xnach,n))>e;xnach+=h) {
-        summa += summ(xnach,n);
+    for (xnach; xnach<=xkon+DBL_EPSILON; xnach+=h) {
+        double pref=1.0;
+        double summ=pref;
+        int k=0;
+        while (fabs(Y(xnach)-summ)>e) {
+            pref = summa(xnach, pref,k);
+            summ += pref;
+            k++;
+        }
         printf("X: %lf ", xnach);
         printf("Y: %lf ",Y(xnach));
-        printf("Summ: %lf\n",summa);
-        n++;
-
+        printf("Summ: %lf\n",summ);
     }
     return 0;
 }
@@ -62,7 +66,6 @@ double Y(const double x) {
     return cos(x);
 }
 
-double summ(const double x, const int n) {
-    if (n==0){return 1;}
-    return -1*x*x/(4*n*n-2*n)*summ(x,n-1);
+double summa(const double x, const double pref, const int k) {
+    return pref*(-1)*x*x/(4*k*k+6*k+2);
 }
