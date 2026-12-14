@@ -17,11 +17,18 @@ double Y(const double x);
 /**
  * @brief Вычисляет значение слагаемого суммы
  * @param x - введённое число
- * @param pref - введённое число
- * @param k - введённое число
+ * @param pref - значение прошлого слагаемого
+ * @param k - значение счётчика
  * @return Считанное значение
  */
 double summa(const double x, const double pref, const int k);
+/**
+ * @brief Проверяет ограничения программы
+ * @param h - значение переменной h
+ * @param e - значение переменной e
+ * @return 0 если ограничения программы не нарушены, иначе "Error!" и завершение программы
+ */
+double checkNum(const double h, const double e);
 /**
  * @brief точка входа в программу
  * @return 0, если программа выполнена корректно, иначе не 0
@@ -31,6 +38,7 @@ int main() {
     double xkon = getDouble("Enter final x:");
     double h = getDouble("Enter step:");
     double e = getDouble("Enter accuracy:");
+    checkNum(h,e);
     for (xnach; xnach<=xkon+DBL_EPSILON; xnach+=h) {
         double pref=1.0;
         double summ=pref;
@@ -67,5 +75,11 @@ double Y(const double x) {
 }
 
 double summa(const double x, const double pref, const int k) {
-    return pref*(-1)*x*x/(4*k*k+6*k+2);
+    return pref*-1*x*x/(4*k*k+6*k+2);
+}
+double checkNum(const double h,const double e) {
+    if (h<=DBL_EPSILON || e<=DBL_EPSILON) {
+        printf("Error");
+        exit(1);
+    }
 }
